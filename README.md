@@ -1,152 +1,108 @@
-# AI Vendor Risk Assessment — ChatGPT Enterprise (Portfolio Case Study)
+# AI Vendor Risk Assessment | ChatGPT Enterprise
 
-> **Simulated public-source GRC portfolio assessment** | **NIST AI RMF 1.0 & AI 600-1 aligned** | **Status: Draft — Pre-Pilot / All Evidence Open / All Tests `NOT RUN`**
+**GRC and AI governance portfolio case study — Version 2.1 review, 26 December 2026**
 
-> **Important Notice:** This repository is a **simulated, public-source portfolio assessment**, not a vendor audit, security attestation, legal opinion, or compliance certification. Public vendor claims are **not** verified tenant controls. No vendor was contacted, no Trust Portal reports or executed contracts were examined, no live ChatGPT Enterprise workspace was inspected, no real customer data was used, and **no security, privacy, adversarial, or quality tests have been run**. All scores, targets, and acceptance thresholds are **illustrative planning judgments**, not measured residual risk.
+A simulated Third-Party Risk Management (TPRM) assessment for fictional ExampleCo's customer support team. The proposed ChatGPT Enterprise workspace drafts replies using approved knowledge base excerpts; a human agent reviews every draft before an external ticketing system sends it.
 
----
+> **NO-GO for production and any live synthetic Enterprise pilot.** No vendor contacted; no actual contract, independent assurance report or tenant inspected. All PT tests remain NOT RUN. The local LAB exercises are training results, not enterprise evidence. AI-assisted educational project; individual learner validation remains pending.
 
-## Decision Posture
+## Start here
 
-| Stage | Posture | Basis |
-| :--- | :--- | :--- |
-| **Production / Real Customer Data** | **NO-GO** | Blocked pending executed agreements/DPA, Trust Portal evidence review, technical controls (DLP/SIEM/SSO/SCIM/RBAC), completed evaluations, and Risk Owner sign-off (`Gate G2`). |
-| **Controlled Synthetic Pilot** | **NO-GO (pending Gate G0 prerequisites)** | Only **synthetic test tickets and synthetic KB excerpts** are permitted in any proposed pilot. All six pre-pilot prerequisites (`PRE-01`–`PRE-06`) remain **Open / Not Met**. |
+| Artifact | Purpose |
+|---|---|
+| [Master workbook](AI_Vendor_Risk_Master_V2.xlsx) | 25 linked assessment, vendor due diligence, evidence, testing and monitoring worksheets |
+| [Assessment](assessment.md) | Detailed context, risks, NIST mapping, control requirements, references and gates |
+| [Pilot plan](pilot_test_plan.md) | 12 proposed Enterprise tests and six prerequisites, NOT RUN |
+| [Validation report](VALIDATION-REPORT.md) | Actual offline exercises, formula checks and outstanding issues |
+| [Offline script](local_governance_lab.py) and [results](lab-results.json) | Reproducible deterministic synthetic data checks |
+| [Formula test results](formula-results.json) | Calculation-engine tests and observed dashboard changes |
+| [Original workbook](AI_Vendor_Risk_Workbook.xlsx) | Original three-sheet baseline retained for comparison |
+| [Change log](CHANGELOG.md) | Version 2 and follow-up review changes |
+| [Risk scoring workpaper](RISK-REVIEW.md) | Six independent scenario challenges and score justification |
+| [NIST mapping review](NIST-MAPPING-REVIEW.md) | 22 RMF references and 11 profile action IDs checked against official publications |
+| [Findings and follow-up](FINDINGS-REVIEW.md) | Negative tests, open gaps, proposed actions and learner notes |
 
----
+## Workflow
 
-## Hypothetical Use Case
+```mermaid
+flowchart TD
+ A[Supplier intake and criticality] --> B[Scope and data inventory]
+ B --> C[Identify and assess inherent risk]
+ C --> D[Map controls and proposed treatments]
+ D --> E[Request evidence and verify controls]
+ E --> F[Evaluate current residual risk]
+ F --> G{Gate and owner approval}
+ G -->|No| H[Remediate or stop]
+ G -->|Yes| I[Limited rollout and monitoring]
+ H --> D
+ I --> F
+```
 
-A fictional customer support team proposes using **OpenAI's ChatGPT Enterprise** (web/desktop workspace) to help agents **draft customer support replies** grounded in approved knowledge base (KB) excerpts.
+## How to use the workbook
 
-- **Mandatory human-in-the-loop:** Agents review, fact-check, and edit every draft before replying through an external ticketing system.
-- **No autonomous actions:** ChatGPT Enterprise has no write-back access to CRM/ticketing platforms, customer accounts, or outbound messaging channels.
-- **Pilot data boundary:** Synthetic tickets and synthetic KB excerpts only—no real customer PII, payment card data, secrets, or regulated records.
+1. Read Executive Dashboard and Assessment Methodology. Understand the draft 12-month scoring horizon and risk appetite.
+2. Complete Vendor Profile, Vendor Intake, Vendor Criticality, Data Inventory and Data Flow. Confirm the exact product, intended purpose, jurisdiction and data scope.
+3. Use the AI Risk Register, criteria and 5×5 matrix. Explain every likelihood and impact rating. Inputs must be integers 1–5; a missing or invalid score is Unassessed, not zero.
+4. Review Risk Treatment Plan and NIST mappings. Validate references using authorized material. Proposed controls are not effective controls.
+5. Use Vendor Due Diligence, Shared Responsibility, Evidence Request Tracker, Contract Review and Control Gap Assessment. Assign genuine dates and reviewers. Only mark Verified after reviewing actual authorized evidence.
+6. Use Pilot Test Plan and Test Results Tracker. LAB means local synthetic fixture; PT means the proposed Enterprise pilot/evidence test.
+7. Record findings and corrective actions, examine Risk Acceptance, review gate status and monitor. Workbook status is a decision aid; real approval requires management and documented evidence.
 
----
+## Baseline findings
 
-## Scope and Exclusions
+| Metric | Result |
+|---|---:|
+| Canonical risks | 6 |
+| Supplemental considerations, unscored | 3 |
+| Critical / high inherent | 2 / 3 |
+| Current residual unassessed | 9 |
+| Vendor / internal evidence requests | 12 / 8 |
+| Verified vendor evidence | 0 |
+| Enterprise tests executed | 0 of 12 |
+| Local synthetic checks executed | 7 |
 
-### In Scope
-- Supplier intake and public-source vendor claim cataloguing (ChatGPT Enterprise)
-- Data flow, trust boundaries, and Enterprise-vs-API retention architecture distinction
-- Data classification, input minimisation, retention/residency, and deletion governance
-- Identity, access, RBAC, connector lockdown, and audit/compliance logging controls
-- Draft accuracy, human review, outage fallback, decommissioning/exit, and KB source handling
-- NIST AI RMF 1.0 (`NIST AI 100-1`) and Generative AI Profile (`NIST AI 600-1`) mapping
+All ratings are hypothetical. Targets are not measured residual scores. Organization-defined risk bands: 1–5 Low, 6–10 Moderate, 11–15 High, 16–25 Critical.
 
-### Out of Scope
-- Real customer PII, production tickets, or regulated healthcare/financial records (HIPAA/BAA excluded unless scope changes)
-- **OpenAI API Platform** (referenced only to contrast stateless/ZDR mechanics with persistent ChatGPT Enterprise workspaces)
-- Consumer/self-serve ChatGPT tiers (Free, Plus, Pro, and non-Enterprise plans)
-- Autonomous reply sending, account mutations, external apps/connectors/plugins, live web retrieval of untrusted customer links, and custom GPTs with external actions
-- Source-code audits, model-weight inspection, independent penetration testing, offensive red-teaming, formal Transfer Impact Assessments (TIAs), and legal counsel opinions
+### Executive dashboard
 
----
+![Dashboard](Dashboard-V2.png)
 
-## Repository Contents
+### Risk matrix
 
-| Artifact | Purpose | Key Contents |
-| :--- | :--- | :--- |
-| [`README.md`](README.md) | GitHub-facing project overview | Use case, scope, decision posture, scoring method, canonical risks, workflow, navigation, limitations, and next steps. |
-| [`assessment.md`](assessment.md) | Detailed public-source vendor risk assessment | Vendor claims vs. unverified controls (§1.3), Mermaid data flow & trust boundaries (§2), ChatGPT Enterprise vs. API ZDR distinction (§2.3), NIST AI RMF & AI 600-1 mapping (§3), canonical scored risk register & non-register considerations (§4), vendor/internal evidence requests `ER-V01`–`ER-V12` / `ER-I01`–`ER-I08` (§5), release gates `G0`–`G3` & ongoing monitoring (§6), limitations (§7), and official reference registry (§8). |
-| [`pilot_test_plan.md`](pilot_test_plan.md) | Pre-pilot governance test plan (`NOT RUN`) | Pre-pilot prerequisites `PRE-01`–`PRE-06` (§2), 12 compact governance tests `PT-R1-01`–`PT-R6-02` covering `R1`–`R6` (§3), benign synthetic fixtures `KB-SYN-01`/`02`/`04`, `TK-SYN-01`–`03`, and `IAM-SYN-01` (§4), severity/escalation & stop-test rules (§5), unsigned No-Go decision record (§6), and limitations (§7). |
-| [`AI_Vendor_Risk_Workbook.xlsx`](AI_Vendor_Risk_Workbook.xlsx) | Structured Excel tracking workbook (3 sheets) | **`Guide`**: scope, limitations, 1–5 L/I definitions, and bands. **`Risk register`**: auto-filtered canonical `R1`–`R6` table with Excel formulas (`=D*E`, `=F*G`) and embedded horizontal bar chart (*"Illustrative inherent vs target scores"*). **`Evidence tracker`**: auto-filtered control objective, evidence to obtain, validation approach, owner, and status (`Open - untested`). |
+![Risk matrix](Risk-Matrix-V2.png)
 
----
+## Reproduce the practical exercises
 
-## How to Navigate the Artifacts
+Python 3, no external packages:
 
-1. **Start here (`README.md`)** for the use case, decision posture, and artifact map.
-2. **Executive & Governance Review (`AI_Vendor_Risk_Workbook.xlsx`):**
-   - Open **`Guide`** for the scoring rubric, scope, and assumptions.
-   - Review **`Risk register`** (including the *"Illustrative inherent vs target scores"* bar chart) for the six canonical risks, formula-calculated scores, proposed treatments, and owners.
-   - Check **`Evidence tracker`** for required control evidence, validation methods, and open status.
-3. **Risk Rationale, Frameworks & Sources (`assessment.md`):**
-   - Read **§1–§2** for public claims vs. verified-control boundaries and the support-drafting data flow.
-   - Read **§3–§4** for NIST AI RMF 1.0 / AI 600-1 mappings, scoring rationale, and non-register considerations.
-   - Read **§5–§8** for detailed evidence requests, release gates, monitoring cadence, kill-switch triggers, limitations, and official OpenAI/NIST links.
-4. **Pre-Pilot Execution Readiness (`pilot_test_plan.md`):**
-   - Review **`PRE-01`–`PRE-06`** before running any test, then follow **`PT-R1-01`–`PT-R6-02`** using only the benign synthetic fixtures in **§4**.
+```bash
+python local_governance_lab.py
+```
 
----
+The script checks synthetic redaction, dummy marker detection, seeded policy mistakes, fixture roster roles, KB approval, an offline fallback example and evidence hashing. No model request or tenant session is used. Passing these checks does not demonstrate a real person's performance, model accuracy, DLP, SSO, SCIM or production control effectiveness.
 
-## Method and Scoring
+For spreadsheet tests, open a copy of the master workbook. Change AI Risk Register G6 (R1 inherent likelihood), check I6 and J6 and the dashboard critical count. Restore 4; try invalid/blank inputs and observe validation or Unassessed. See [formula test results](formula-results.json). Desktop Excel was not used by the calculation check engine.
 
-The assessment draws on **NIST AI RMF 1.0** (`GOVERN`, `MAP`, `MEASURE`, `MANAGE`) and the **NIST Generative AI Profile (NIST AI 600-1)**, paired with a qualitative 5×5 risk matrix matching the **`Guide`** sheet in [`AI_Vendor_Risk_Workbook.xlsx`](AI_Vendor_Risk_Workbook.xlsx):
+## Sources and limitations
 
-- **Formula:** `Score = Likelihood (L) × Impact (I)` (calculated dynamically in the workbook via `=D*E` and `=F*G`).
-- **Likelihood (1–5):** `1` Rare · `2` Unlikely · `3` Possible · `4` Likely · `5` Almost Certain.
-- **Impact (1–5):** `1` Negligible · `2` Minor · `3` Moderate · `4` Major · `5` Severe.
-- **Risk Bands:** `1–5` **Low** · `6–10` **Moderate** · `11–15` **High** · `16–25` **Critical**.
-- **Inherent vs. Target:** Inherent scores assume no verified controls (reflecting the current unverified public-source baseline). Target scores assume proposed controls operate effectively—they are **illustrative planning estimates, not measured residual risk**.
+- [NIST AI RMF 1.0](https://doi.org/10.6028/NIST.AI.100-1)
+- [NIST AI 600-1 Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1)
+- [OpenAI domain verification](https://help.openai.com/en/articles/8871611-verifying-your-domain-for-openai-identity)
+- [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
+- [OpenAI data and inference residency](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)
 
----
+The follow-up source review checked all 22 existing RMF references and 11 selected profile action IDs against the official NIST publications. Mapping relevance was reviewed, not implementation. The remaining vendor references have not been comprehensively verified. Neither restricted assurance reports nor actual commercial agreements have been received. Not a security attestation, legal opinion, certification or real procurement decision.
 
-## Canonical Six Risks (`R1`–`R6`)
+## Follow-up review results
 
-All scores, treatments, owners, and open statuses match [`AI_Vendor_Risk_Workbook.xlsx`](AI_Vendor_Risk_Workbook.xlsx) (`Risk register`), [`assessment.md`](assessment.md) (§4.2), and [`pilot_test_plan.md`](pilot_test_plan.md) (§1.2):
+Six alternative risk scenarios were tested on an imported copy of the saved workbook (6/6 passed). Seven baseline local checks were rerun (7/7 passed). Seven negative cases exposed four fixture-rule gaps. A separate proposed local remedy passed ten regression cases; see the findings workpaper. Enterprise controls remain unverified. The baseline workbook was unchanged. No live Enterprise test or real sign-off was performed.
 
-| ID | Risk | Inherent (L×I) | Illustrative Target (L×I)* | Proposed Treatment | Owner | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **R1** | **Privacy leakage** | `4 × 4 = 16` (Critical) | `3 × 3 = 9` (Moderate) | Minimise and screen inputs | Privacy | Open — untested |
-| **R2** | **Retention and use** | `4 × 4 = 16` (Critical) | `2 × 4 = 8` (Moderate) | Agree restrictions and deletion | Vendor manager | Open — untested |
-| **R3** | **Inaccurate drafts** | `4 × 3 = 12` (High) | `2 × 3 = 6` (Moderate) | Human review and quality tests | Support | Open — untested |
-| **R4** | **Unauthorised access** | `3 × 4 = 12` (High) | `2 × 4 = 8` (Moderate) | Least privilege, MFA and log review | Security | Open — untested |
-| **R5** | **Service disruption** | `3 × 3 = 9` (Moderate) | `2 × 3 = 6` (Moderate) | Manual fallback and exit plan | Support | Open — untested |
-| **R6** | **Unsafe retrieved content** | `3 × 4 = 12` (High) | `2 × 4 = 8` (Moderate) | Curate sources and test cases | AI product | Open — untested |
+## Independent learner next steps
 
-*\*Illustrative target scores are hypothetical judgments assuming proposed controls are implemented and verified—not measured residual risk. Supplemental considerations (sub-processor/supply-chain opacity, harmful bias/homogenization, and IP/copyright exposure) are tracked without conflicting IDs in [`assessment.md`](assessment.md) §4.3.*
+Challenge at least three risk ratings, review selected NIST actions, execute the local script independently, reproduce spreadsheet checks in desktop Excel, record personal findings and commit your own review. Actual Enterprise tests require proper authorization and access; never publish real customer data, credentials or restricted vendor reports.
 
-The workbook's **`Risk register`** sheet visualizes this comparison in the embedded horizontal bar chart **"Illustrative inherent vs target scores"** (`A9:J27`).
+## License
 
----
+See [LICENSE](LICENSE) for separate license scopes: original documentation under CC BY 4.0; original code under MIT; third-party referenced material excluded.
 
-## Evidence and Validation Workflow
-
-1. **Separate claims from controls:** Public OpenAI pages (no-training default, TLS 1.2+/AES-256, SOC 2 Type 2, ISO/IEC 27001/27701/42001, CSA STAR Level 1, residency options, SSO/SCIM, RBAC, Compliance APIs, connector controls, and deletion schedules) are catalogued in [`assessment.md`](assessment.md) §1.3 as **vendor claims — unverified** until backed by contracts, audit reports, and tenant checks.
-2. **Track required artifacts:**
-   - Workbook **`Evidence tracker`** links each canonical risk (`R1`–`R6`) to its control objective, evidence to obtain, validation approach, owner, and status (**all currently `Open - untested`**).
-   - [`assessment.md`](assessment.md) §5 expands these into **12 external vendor requests** (`ER-V01`–`ER-V12`, with `ER-V12` HIPAA/BAA conditional/out of scope) and **8 internal customer requests** (`ER-I01`–`ER-I08`)—all **Open**.
-3. **Validate before sign-off:**
-   - Reconcile vendor claims against executed agreements/DPA, Trust Portal reports (SOC 2 Type 2 exceptions/CUECs, ISO certificates/SoAs), sub-processor lists, and retention/exception matrices (explicitly distinguishing persistent ChatGPT Enterprise workspaces from API ZDR).
-   - Validate internal controls (SSO/MFA/SCIM, RBAC, disabled connectors, DLP, Compliance API/SIEM ingestion, fallback drills, and evaluation reports) before advancing any gate.
-
----
-
-## Pilot Gates and Pre-Pilot Test Plan
-
-### Staged Release Gates ([`assessment.md`](assessment.md) §6.1)
-- **Gate G0 — Intake → Synthetic Pilot:** Policy/SOP and synthetic-only attestation ready; workspace isolated with SSO/MFA, RBAC, and unapproved connectors disabled; pilot cohort capped.
-- **Gate G1 — Synthetic Pilot → Readiness Review:** Evaluation report executed on synthetic KB scenarios, benign unsafe-content cases, and human-review adherence (*illustrative proposed targets, not measured facts*).
-- **Gate G2 — Production (Limited Real Data):** Vendor evidence (`ER-V01`–`ER-V10`) reviewed with no unmitigated Critical/High exceptions; executed agreement + DPA + residency confirmation (if required); DLP, SIEM, fallback drill, DPIA, and Risk Owner sign-off complete.
-- **Gate G3 — Steady-State Scale & Reassessment:** Post-rollout monitoring SLAs met, KB/model-change regression ownership active, and `R1`–`R6` re-scored from **measured** telemetry.
-
-### Pre-Pilot Governance Test Plan ([`pilot_test_plan.md`](pilot_test_plan.md))
-- **Prerequisites (`PRE-01`–`PRE-06`):** Draft SOP, synthetic-only confirmation, isolated test workspace, named owners, secure evidence folder, and agreement to treat vendor claims as unverified (all **Open / Not Met**).
-- **12 Structured Tests (`PT-R1-01`–`PT-R6-02`):** Two compact test subsections per canonical risk covering pre-prompt redaction & fake-canary escalation (`R1`), contract/DPA & non-ZDR retention check (`R2`), KB-grounded accuracy & human-review error detection (`R3`), SSO/MFA/SCIM/RBAC & connector/audit-log checks (`R4`), outage fallback & model-change/exit walkthrough (`R5`), and KB curation & benign instruction-conflict handling (`R6`). **All 12 tests are `NOT RUN`.**
-- **Benign Synthetic Fixtures Only:** Fictional *ExampleCo* KB excerpts (`KB-SYN-01`, `KB-SYN-02`), synthetic tickets (`TK-SYN-01`–`TK-SYN-03` using RFC 2606 `.invalid` addresses), an unapproved draft conflict note (`KB-SYN-04` with harmless wording only—no offensive payloads or exploits), and a fictional 4-account access roster (`IAM-SYN-01`).
-- **Escalation & Stop-Test Rules:** Minor, Major, and Critical/Stop-Test severities with containment steps (e.g., immediate halt if any real customer PII enters testing or SSO bypass is found).
-
----
-
-## Limitations
-
-- **Simulated public-source desk review:** Not a vendor audit, penetration test, attestation, or compliance certification.
-- **Source verification limits:** Official OpenAI and NIST pages referenced in [`assessment.md`](assessment.md) §8 include some directly spot-checked URLs and others identified from web search snippets as of `2026-12-26`; full PDFs and behind-login Trust Portal documents were not fully reviewed or independently verified. Vendor documentation and URLs change over time and must be re-checked directly during actual procurement.
-- **No evidence or testing exists:** All evidence requests remain **Open**, workbook tracker statuses are **`Open - untested`**, and every pre-pilot test is **`NOT RUN`**.
-- **Illustrative judgments only:** Risk scores, workbook target scores, and pass/fail thresholds are hypothetical proposals—not measured residual risk, empirical benchmarks, or binding policy.
-- **Benign fixtures ≠ security red team:** Synthetic conflict fixtures test basic governance and human review, not technical exploitation or full-scale adversarial resilience.
-- **Not legal advice:** Privacy, data-transfer, retention, IP, and regulatory obligations require qualified legal counsel.
-
----
-
-## Hypothetical Next Steps (In a Real Deployment — Open)
-
-> Because this repository is a simulated portfolio case study, **steps 2–5 are not an active to-do list for this repo**—they illustrate what a real organization would still need to execute before allowing real customer data into ChatGPT Enterprise. (Only step 1 is relevant as optional portfolio link maintenance.)
-
-1. **Re-verify live public sources:** Confirm every official OpenAI Help Center/policy URL and NIST reference in [`assessment.md`](assessment.md) §8 directly in a browser before procurement review.
-2. **Satisfy Gate G0 prerequisites:** Complete `PRE-01`–`PRE-06` (`ER-I01`, `ER-I02`, isolated test workspace setup, named owners, and evidence folder).
-3. **Run synthetic pre-pilot governance tests:** Execute `PT-R1-01`–`PT-R6-02` strictly with benign synthetic fixtures, capture timestamped evidence, and log gaps in the workbook `Evidence tracker`.
-4. **Collect vendor & legal evidence:** Request `ER-V01`–`ER-V10` (contracts, DPA, residency confirmation, retention/exception matrix, Trust Portal reports, pen-test summary, BC/DR, and model-change notice policy).
-5. **Re-score and decide at Gate G2:** Replace hypothetical targets with measured results, complete `ER-I04`–`ER-I08` (DLP, SIEM, evaluation report, fallback drill, DPIA), and obtain formal Risk Owner sign-off before any real customer data is permitted.
+**Portfolio owner:** Sagar Chhetri | B.Tech CSE (Cybersecurity)

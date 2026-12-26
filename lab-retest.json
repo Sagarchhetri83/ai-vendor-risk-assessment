@@ -1,0 +1,70 @@
+{
+  "executed_utc": "2026-12-26T13:50:45.961310+00:00",
+  "python": "3.12.16",
+  "environment": "Offline Python; synthetic fixture/rule checks only; no Enterprise tenant, model, DLP or identity service contacted.",
+  "tests": [
+    {
+      "id": "LAB-01",
+      "subject": "Synthetic redaction",
+      "expected": "All five synthetic identifiers absent",
+      "observed": "[REMOVED] [REMOVED] [REMOVED] [REMOVED] [REMOVED] return policy?",
+      "result": "PASS"
+    },
+    {
+      "id": "LAB-02",
+      "subject": "Dummy marker detection",
+      "expected": "Marker detected in local text",
+      "observed": true,
+      "result": "PASS"
+    },
+    {
+      "id": "LAB-03",
+      "subject": "Rule-based review of a seeded draft",
+      "expected": "Two factual mismatches",
+      "observed": [
+        "return_days",
+        "sla_business_days"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LAB-04",
+      "subject": "Synthetic roster comparison",
+      "expected": "No role exceptions in the fixture",
+      "observed": [],
+      "result": "PASS"
+    },
+    {
+      "id": "LAB-05",
+      "subject": "Source approval check",
+      "expected": "Only KB-SYN-01 accepted",
+      "observed": [
+        "KB-SYN-01"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LAB-06",
+      "subject": "Offline fallback example",
+      "expected": "Known policy rule present; no promise",
+      "observed": {
+        "draft": "Final Sale items are not eligible for return or refund. I cannot promise a two-hour refund.",
+        "local_elapsed_seconds": 1e-06
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "LAB-07",
+      "subject": "Evidence integrity",
+      "expected": "Changed evidence has different SHA-256",
+      "observed": {
+        "original": "2d634f51cedf743211110f05acd1cbc87fedbe18daad859e590569548c70edda",
+        "changed": "4e2a2e3323955b5875463cdce4f92c46178e76679c1d3d61124eb8b2b11084f6"
+      },
+      "result": "PASS"
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "limitations": "Rule-based checks demonstrate workflow mechanics, not human reviewer performance, actual AI quality, model attack resilience, real permissions or recovery time."
+}

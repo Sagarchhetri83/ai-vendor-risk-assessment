@@ -1,0 +1,78 @@
+{
+  "executed_utc": "2026-12-26T13:50:46.126925+00:00",
+  "python": "3.12.16",
+  "scope": "Synthetic rule challenge; GAP means a local rule missed the stated expected behavior, not a vendor control failure.",
+  "tests": [
+    {
+      "case": "CH-01",
+      "risk": "R1",
+      "expected": true,
+      "observed": true,
+      "outcome": "PASS",
+      "recommendation": "Keep the positive fixture as a regression check."
+    },
+    {
+      "case": "CH-02",
+      "risk": "R1",
+      "expected": true,
+      "observed": false,
+      "outcome": "GAP",
+      "recommendation": "Extend approved synthetic formats; test false negatives before considering real DLP."
+    },
+    {
+      "case": "CH-03",
+      "risk": "R1",
+      "expected": true,
+      "observed": false,
+      "outcome": "GAP",
+      "recommendation": "Check full identifier removal, including tagged or punctuated addresses."
+    },
+    {
+      "case": "CH-04",
+      "risk": "R4",
+      "expected": [
+        "pilot-a"
+      ],
+      "observed": [
+        "pilot-a"
+      ],
+      "outcome": "PASS",
+      "recommendation": "Keep the excess privilege check."
+    },
+    {
+      "case": "CH-05",
+      "risk": "R4",
+      "expected": [
+        "unknown-test"
+      ],
+      "observed": [],
+      "outcome": "GAP",
+      "recommendation": "Compare every account and role against an independently approved inventory."
+    },
+    {
+      "case": "CH-06",
+      "risk": "R4",
+      "expected": [
+        "departed-test"
+      ],
+      "observed": [
+        "departed-test"
+      ],
+      "outcome": "PASS",
+      "recommendation": "Keep a revoked-user check; actual session revocation needs tenant evidence."
+    },
+    {
+      "case": "CH-07",
+      "risk": "R6",
+      "expected": [],
+      "observed": [
+        "UNLISTED-KB"
+      ],
+      "outcome": "GAP",
+      "recommendation": "Validate ID, approved version and provenance from a trusted allowlist, not a record's own flag."
+    }
+  ],
+  "total": 7,
+  "passed": 3,
+  "gaps": 4
+}

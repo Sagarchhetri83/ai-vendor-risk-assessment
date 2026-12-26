@@ -1,0 +1,146 @@
+{
+  "engine": "Artifact Tool imported saved XLSX; in-memory changes, not desktop Excel",
+  "tests": [
+    {
+      "scenario": "R1 likelihood lowered if less frequent input",
+      "row": 6,
+      "inputs": [
+        3,
+        4
+      ],
+      "expected": [
+        12,
+        "High",
+        1,
+        4
+      ],
+      "observed": [
+        12,
+        "High",
+        1,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "R2 alternative likelihood, uncertainty is not incident frequency",
+      "row": 7,
+      "inputs": [
+        3,
+        4
+      ],
+      "expected": [
+        12,
+        "High",
+        1,
+        4
+      ],
+      "observed": [
+        12,
+        "High",
+        1,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "R3 higher consequence if unsupported refund claims",
+      "row": 8,
+      "inputs": [
+        4,
+        4
+      ],
+      "expected": [
+        16,
+        "Critical",
+        3,
+        2
+      ],
+      "observed": [
+        16,
+        "Critical",
+        3,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "R4 increased likelihood with broader access",
+      "row": 9,
+      "inputs": [
+        4,
+        4
+      ],
+      "expected": [
+        16,
+        "Critical",
+        3,
+        2
+      ],
+      "observed": [
+        16,
+        "Critical",
+        3,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "R5 unavailable manual fallback",
+      "row": 10,
+      "inputs": [
+        3,
+        4
+      ],
+      "expected": [
+        12,
+        "High",
+        2,
+        4
+      ],
+      "observed": [
+        12,
+        "High",
+        2,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "scenario": "R6 lower impact with bounded ordinary support scope",
+      "row": 11,
+      "inputs": [
+        3,
+        3
+      ],
+      "expected": [
+        9,
+        "Moderate",
+        2,
+        2
+      ],
+      "observed": [
+        9,
+        "Moderate",
+        2,
+        2
+      ],
+      "pass": true
+    }
+  ],
+  "restored": true,
+  "final": [
+    6,
+    3,
+    2,
+    3,
+    9,
+    0,
+    18,
+    7,
+    12,
+    "NO-GO"
+  ],
+  "passed": 6,
+  "total": 6
+}

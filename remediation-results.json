@@ -1,0 +1,84 @@
+{
+  "executed_utc": "2026-12-26T13:53:38.914406+00:00",
+  "scope": "Local simulated remediation only. Regex handles fictional formats. Roster and KB list are static fixtures, not real tenant or production controls.",
+  "tests": [
+    {
+      "case": "FX-01 existing fictional email",
+      "expected": "[REMOVED]",
+      "observed": "[REMOVED]",
+      "pass": true
+    },
+    {
+      "case": "FX-02 alternate fictional domain",
+      "expected": "[REMOVED]",
+      "observed": "[REMOVED]",
+      "pass": true
+    },
+    {
+      "case": "FX-03 tagged fictional address",
+      "expected": "[REMOVED]",
+      "observed": "[REMOVED]",
+      "pass": true
+    },
+    {
+      "case": "FX-04 approved roster",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "case": "FX-05 extra identity",
+      "expected": [
+        "unknown-test"
+      ],
+      "observed": [
+        "unknown-test"
+      ],
+      "pass": true
+    },
+    {
+      "case": "FX-06 departed re-enabled",
+      "expected": [
+        "departed-test"
+      ],
+      "observed": [
+        "departed-test"
+      ],
+      "pass": true
+    },
+    {
+      "case": "FX-07 missing identity",
+      "expected": [
+        "pilot-b"
+      ],
+      "observed": [
+        "pilot-b"
+      ],
+      "pass": true
+    },
+    {
+      "case": "FX-08 unlisted KB with self approval",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "case": "FX-09 correct KB, wrong version",
+      "expected": [],
+      "observed": [],
+      "pass": true
+    },
+    {
+      "case": "FX-10 matching approved KB",
+      "expected": [
+        "KB-SYN-01"
+      ],
+      "observed": [
+        "KB-SYN-01"
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

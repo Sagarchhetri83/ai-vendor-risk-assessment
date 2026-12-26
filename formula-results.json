@@ -1,0 +1,174 @@
+{
+  "engine": "Artifact Tool calculation engine, in memory; desktop Excel not used",
+  "tests": [
+    {
+      "label": "valid 1",
+      "input": 1,
+      "expected": [
+        4,
+        "Low"
+      ],
+      "observed": [
+        4,
+        "Low",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "label": "valid 5",
+      "input": 5,
+      "expected": [
+        20,
+        "Critical"
+      ],
+      "observed": [
+        20,
+        "Critical",
+        2
+      ],
+      "pass": true
+    },
+    {
+      "label": "zero",
+      "input": 0,
+      "expected": [
+        "Unassessed",
+        "Unassessed"
+      ],
+      "observed": [
+        "Unassessed",
+        "Unassessed",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "label": "negative",
+      "input": -1,
+      "expected": [
+        "Unassessed",
+        "Unassessed"
+      ],
+      "observed": [
+        "Unassessed",
+        "Unassessed",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "label": "greater than five",
+      "input": 6,
+      "expected": [
+        "Unassessed",
+        "Unassessed"
+      ],
+      "observed": [
+        "Unassessed",
+        "Unassessed",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "label": "decimal",
+      "input": 2.5,
+      "expected": [
+        "Unassessed",
+        "Unassessed"
+      ],
+      "observed": [
+        "Unassessed",
+        "Unassessed",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "label": "blank",
+      "input": null,
+      "expected": [
+        "Unassessed",
+        "Unassessed"
+      ],
+      "observed": [
+        "Unassessed",
+        "Unassessed",
+        1
+      ],
+      "pass": true
+    },
+    {
+      "label": "restore baseline",
+      "expected": [
+        16,
+        "Critical",
+        2
+      ],
+      "observed": [
+        16,
+        "Critical",
+        2
+      ],
+      "pass": true
+    },
+    {
+      "label": "G0 approval alone cannot clear prerequisites",
+      "expected": "NO-GO",
+      "observed": "NO-GO",
+      "pass": true
+    },
+    {
+      "label": "residual rating with unverified control",
+      "expected": "Unassessed",
+      "observed": "Unassessed",
+      "pass": true
+    },
+    {
+      "label": "simulated verified-control rating",
+      "expected": 8,
+      "observed": 8,
+      "pass": true
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "baseline": [
+    16,
+    "Critical",
+    2
+  ],
+  "dashboard": [
+    [
+      6
+    ],
+    [
+      3
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      9
+    ],
+    [
+      0
+    ],
+    [
+      18
+    ],
+    [
+      7
+    ],
+    [
+      12
+    ],
+    [
+      "NO-GO"
+    ]
+  ]
+}

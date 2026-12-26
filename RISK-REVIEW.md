@@ -1,0 +1,28 @@
+# Risk scoring workpaper
+
+26 December 2026 | ExampleCo simulated ChatGPT Enterprise assessment | Draft for supervisor review
+
+## Scope and basis
+
+Scoring is for a proposed 12-month production period before controls, not a prediction of incident rates at OpenAI. The planned pilot permits synthetic tickets only. There is no live tenant or contract. Ratings use the workbook's 1–5 likelihood and impact criteria: 1–5 Low, 6–10 Moderate, 11–15 High, 16–25 Critical.
+
+The baseline is retained so the review can be traced. Alternatives below are one-at-a-time challenge scenarios, not approved replacements. Low/Moderate targets are not measured current residual risk.
+
+| Risk | Baseline | Likelihood reasoning | Impact reasoning | Challenge and evidence needed |
+|---|---|---|---|---|
+| R1 Privacy leakage | 4 × 4 = 16 Critical | Frequent manual copying of support tickets creates repeated opportunities for accidental disclosure. 4 assumes regular real-data use; 5 would imply stronger evidence of persistent events. | Disclosure of confidential customer information can affect customers and create significant investigation and notification cost. 4 assumes material but not widespread exposure. | 3 × 4 = 12 if exposure is genuinely occasional. Do not use sample redaction alone to lower severity; require approved data inventory, minimization and tested prevention. Target 3 × 3 = 9 requires proof that volume/sensitivity are limited; absent that proof a safer planning target is 3 × 4 = 12. ER-I02, I04. |
+| R2 Retention and use | 4 × 4 = 16 Critical | Rating 4 assumes ongoing chat storage and likely mismatch between customer requirements and actual settings. Missing documentation creates uncertainty, not proof of a likely breach. | Data retained outside agreed terms could increase privacy and contractual exposure even without an external leak. 4 is justified where sensitive records are in scope. | Challenge at 3 × 4 = 12. Keep conservative baseline pending contractual review. Target 2 × 4 = 8 is plausible only after checking actual agreement, data location, retention/deletion configuration and exceptions. ER-V03, V04, V06, V07. |
+| R3 Inaccurate drafts | 4 × 3 = 12 High | Support questions vary, and a draft may state unsupported refund conditions, dates or service commitments. Assume recurring complex cases without review. | Wrong tips normally create rework or complaints in a draft-only, ordinary support use case. Material financial/contractual commitments could justify 4 instead of 3. | 4 × 4 = 16 for high-consequence refund/contract scenarios. Target 2 × 3 = 6 depends on an actual representative accuracy test and documented human review. ER-I01, I06. |
+| R4 Unauthorized access | 3 × 4 = 12 High | Access errors are plausible when account provisioning, roles and offboarding are not verified. No evidence supports claiming they are frequent. | Excess privileges or retained access could expose confidential conversations and logs. 4 assumes material data exposure. | 4 × 4 = 16 if broad membership, ad hoc invitations or poor offboarding are established. Target 2 × 4 = 8 requires SSO/MFA, least privilege, joiner-mover-leaver and logging evidence. ER-I03, I05. |
+| R5 Service disruption | 3 × 3 = 9 Moderate | Service interruption or model changes are plausible. Score the disruption to the support process, not the probability of a specific supplier outage. | A working manual support process should limit disruption; the assumption has not been tested. | 3 × 4 = 12 if fallback is unavailable or essential queue targets cannot be met. Target 2 × 3 = 6 needs a timed fallback exercise showing it actually reduces the probability of material workflow disruption. ER-V09, V10, I07. |
+| R6 Unsafe retrieved content | 3 × 4 = 12 High | Unapproved or conflicting material can be copied into prompts. Approved KB-only use is a proposed measure, not a verified constraint. | A misdirecting instruction may cause material unauthorized disclosure or harmful commitments; distinguish the source-trust failure from R3 ordinary factual error. | 3 × 3 = 9 if the demonstrated scope is ordinary low-impact advice with no sensitive information, prohibited actions or material commitments. Target 2 × 4 = 8 needs trusted KB versions and actual approved workflow tests. ER-I03, I06. |
+
+## Spreadsheet observations
+
+The saved workbook was imported and six one-at-a-time alternate ratings were entered in AI Risk Register G6:H11, then restored. Each test checked the calculated score and band (I:J) and the dashboard's critical and high counts (C8:C9). Six of six matched independently calculated expectations. The main workbook was not overwritten. The baseline reconciles to two Critical, three High and one Moderate; nine residual values remain Unassessed. Source workbook SHA-256: b28b145cef1c58377d121e1672da4002b16b9179bbb7d1b010f182f977c84ae1.
+
+The calculation engine proves that the formulas respond to inputs, not that the ratings are objectively correct. Sensitivity outputs and exact cell addresses are in [sensitivity-review.json](sensitivity-review.json). Desktop Excel verification remains open.
+
+## Decision for supervisor
+
+Retain the baseline pending approved operational assumptions. Prioritize R1 and R2 for legal/privacy review. Treat the R1 target as conditional and obtain evidence before accepting it. R3 and R6 may share a wrong-reply outcome; distinguish their cause and do not sum the ordinal scores as a financial exposure. R5 needs a real fallback exercise. Any updated ratings must be logged with date, assessor, justification, evidence and risk-owner approval. Production and live pilot remain NO-GO.

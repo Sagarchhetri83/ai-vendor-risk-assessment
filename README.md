@@ -141,7 +141,9 @@ The workbook's **`Risk register`** sheet visualizes this comparison in the embed
 
 ---
 
-## Next Steps (Open)
+## Hypothetical Next Steps (In a Real Deployment — Open)
+
+> Because this repository is a simulated portfolio case study, **steps 2–5 are not an active to-do list for this repo**—they illustrate what a real organization would still need to execute before allowing real customer data into ChatGPT Enterprise. (Only step 1 is relevant as optional portfolio link maintenance.)
 
 1. **Re-verify live public sources:** Confirm every official OpenAI Help Center/policy URL and NIST reference in [`assessment.md`](assessment.md) §8 directly in a browser before procurement review.
 2. **Satisfy Gate G0 prerequisites:** Complete `PRE-01`–`PRE-06` (`ER-I01`, `ER-I02`, isolated test workspace setup, named owners, and evidence folder).
